@@ -189,60 +189,45 @@ export function OrderTrackingPage() {
 
       {/* ===== HERO: Live Map Section ===== */}
       <div className="relative rounded-2xl overflow-hidden shadow-lg border border-gray-200" style={{ height: "280px" }}>
-        {/* OpenStreetMap Tile Background */}
-        <div ref={mapRef} className="absolute inset-0 bg-[#E8E4DF]">
-          <img
-            src={`https://tile.openstreetmap.org/14/14574/8509.png`}
-            alt=""
-            className="absolute opacity-60"
-            style={{ width: "256px", height: "256px", top: "0", left: "0" }}
-            onError={(e) => { e.target.style.display = "none"; }}
-          />
-          <img
-            src={`https://tile.openstreetmap.org/14/14575/8509.png`}
-            alt=""
-            className="absolute opacity-60"
-            style={{ width: "256px", height: "256px", top: "0", left: "256px" }}
-            onError={(e) => { e.target.style.display = "none"; }}
-          />
-          <img
-            src={`https://tile.openstreetmap.org/14/14574/8510.png`}
-            alt=""
-            className="absolute opacity-60"
-            style={{ width: "256px", height: "256px", top: "256px", left: "0" }}
-            onError={(e) => { e.target.style.display = "none"; }}
-          />
-          <img
-            src={`https://tile.openstreetmap.org/14/14575/8510.png`}
-            alt=""
-            className="absolute opacity-60"
-            style={{ width: "256px", height: "256px", top: "256px", left: "256px" }}
-            onError={(e) => { e.target.style.display = "none"; }}
-          />
-
-          {/* Custom map overlay with roads pattern */}
+        {/* Map Background */}
+        <div ref={mapRef} className="absolute inset-0" style={{
+          background: `
+            #EBF0E8
+          `
+        }}>
+          {/* CSS-drawn map roads & blocks */}
           <div className="absolute inset-0" style={{
-            background: `
-              linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 70%, rgba(255,255,255,0.15) 100%),
-              radial-gradient(circle at 30% 50%, rgba(200,230,200,0.3) 0%, transparent 40%),
-              radial-gradient(circle at 70% 50%, rgba(200,220,240,0.3) 0%, transparent 40%)
-            `
+            backgroundImage: `
+              linear-gradient(90deg, #d4ddd0 1px, transparent 1px),
+              linear-gradient(0deg, #d4ddd0 1px, transparent 1px),
+              linear-gradient(90deg, rgba(180,200,175,0.3) 1px, transparent 1px),
+              linear-gradient(0deg, rgba(180,200,175,0.3) 1px, transparent 1px)
+            `,
+            backgroundSize: '120px 90px, 120px 90px, 40px 30px, 40px 30px',
           }} />
+          {/* Park/green areas */}
+          <div className="absolute rounded-full opacity-30" style={{ width: '140px', height: '100px', top: '20px', left: '30%', background: 'radial-gradient(ellipse, #A8D5A2 0%, transparent 70%)' }} />
+          <div className="absolute rounded-full opacity-25" style={{ width: '100px', height: '80px', top: '160px', left: '55%', background: 'radial-gradient(ellipse, #A8D5A2 0%, transparent 70%)' }} />
+          {/* Water body */}
+          <div className="absolute rounded-full opacity-20" style={{ width: '120px', height: '60px', top: '40px', left: '65%', background: 'radial-gradient(ellipse, #89C4E1 0%, transparent 70%)' }} />
+          {/* Main road highlights */}
+          <div className="absolute" style={{ top: '135px', left: '0', right: '0', height: '3px', background: 'rgba(200,190,170,0.5)' }} />
+          <div className="absolute" style={{ top: '0', bottom: '0', left: '45%', width: '3px', background: 'rgba(200,190,170,0.5)' }} />
 
           {/* SVG Route Path */}
-          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 800 280" preserveAspectRatio="none">
+          <svg className="absolute inset-0 w-full h-full">
             {/* Route dashed background */}
             <path
-              d="M 120 180 C 200 180, 220 100, 320 110 C 420 120, 400 200, 500 170 C 560 150, 620 90, 680 140"
+              d="M 130,175 C 220,175 250,95 360,110 C 450,122 430,185 520,160 C 580,145 610,120 670,130"
               fill="none"
-              stroke="#94a3b8"
+              stroke="#b0bec5"
               strokeWidth="3"
               strokeDasharray="8 6"
-              opacity="0.4"
+              opacity="0.5"
             />
             {/* Active route */}
             <path
-              d="M 120 180 C 200 180, 220 100, 320 110 C 420 120, 400 200, 500 170 C 560 150, 620 90, 680 140"
+              d="M 130,175 C 220,175 250,95 360,110 C 450,122 430,185 520,160 C 580,145 610,120 670,130"
               fill="none"
               stroke="#3B82F6"
               strokeWidth="3.5"
@@ -254,23 +239,23 @@ export function OrderTrackingPage() {
           </svg>
 
           {/* Restaurant Pin */}
-          <div className="absolute flex flex-col items-center" style={{ left: "120px", top: "145px" }}>
+          <div className="absolute flex flex-col items-center" style={{ left: '110px', top: '138px', transform: 'translateX(-50%)' }}>
             <div className="w-10 h-10 rounded-full bg-[#FF6B35] shadow-lg shadow-orange-500/30 flex items-center justify-center border-[3px] border-white">
               <Utensils size={16} className="text-white" />
             </div>
             <div className="w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-[#FF6B35] -mt-[1px]" />
-            <span className="mt-1 text-[10px] font-bold text-gray-700 bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap">
+            <span className="mt-1 text-[10px] font-bold text-gray-700 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap">
               {currentOrder.restaurantName}
             </span>
           </div>
 
-          {/* Home Pin */}
-          <div className="absolute flex flex-col items-center" style={{ left: "660px", top: "105px" }}>
+          {/* Home Pin - positioned at end of route */}
+          <div className="absolute flex flex-col items-center" style={{ left: '670px', top: '93px', transform: 'translateX(-50%)' }}>
             <div className="w-10 h-10 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/30 flex items-center justify-center border-[3px] border-white">
               <Home size={16} className="text-white" />
             </div>
             <div className="w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent border-t-emerald-500 -mt-[1px]" />
-            <span className="mt-1 text-[10px] font-bold text-gray-700 bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm">
+            <span className="mt-1 text-[10px] font-bold text-gray-700 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm">
               Home
             </span>
           </div>
@@ -280,9 +265,9 @@ export function OrderTrackingPage() {
             <div
               className="absolute transition-all duration-[1500ms] ease-in-out"
               style={{
-                left: `${100 + (riderProgress / 100) * 580}px`,
-                top: `${180 - Math.sin((riderProgress / 100) * Math.PI) * 80}px`,
-                transform: "translate(-50%, -50%)",
+                left: `${130 + (riderProgress / 100) * 540}px`,
+                top: `${175 - Math.sin((riderProgress / 100) * Math.PI) * 65}px`,
+                transform: 'translate(-50%, -50%)',
               }}
             >
               {/* Pulsing GPS ring */}
@@ -360,22 +345,20 @@ export function OrderTrackingPage() {
             {/* Horizontal Step Progress Bar */}
             <div className="flex items-center gap-1">
               {timelineSteps.map((s, idx) => (
-                <div key={s.step} className="flex-1 flex items-center gap-1">
-                  <div className="flex-1 relative">
-                    <div className="h-[6px] rounded-full bg-gray-100 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-700 ${
-                          activeStep > s.step
-                            ? "bg-emerald-500 w-full"
-                            : activeStep === s.step
-                            ? `${activeStep === 4 ? "bg-emerald-500" : "bg-blue-500"} w-1/2`
-                            : "bg-transparent w-0"
-                        }`}
-                        style={{
-                          width: activeStep > s.step ? "100%" : activeStep === s.step ? "50%" : "0%",
-                        }}
-                      />
-                    </div>
+                <div key={s.step} className="flex-1">
+                  <div className="h-[6px] rounded-full bg-gray-100 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-700 ${
+                        activeStep > s.step
+                          ? "bg-emerald-500"
+                          : activeStep === s.step
+                          ? activeStep === 4 ? "bg-emerald-500" : "bg-blue-500"
+                          : ""
+                      }`}
+                      style={{
+                        width: activeStep > s.step ? "100%" : activeStep === s.step ? (activeStep === 4 ? "100%" : "60%") : "0%",
+                      }}
+                    />
                   </div>
                 </div>
               ))}
@@ -383,12 +366,12 @@ export function OrderTrackingPage() {
 
             {/* Step labels below progress */}
             <div className="flex mt-2.5">
-              {timelineSteps.map((s) => (
-                <div key={s.step} className="flex-1 text-center">
+              {["Ordered", "Preparing", "On the way", "Delivered"].map((label, idx) => (
+                <div key={idx} className="flex-1 text-center">
                   <span className={`text-[10px] font-semibold ${
-                    activeStep >= s.step ? "text-gray-700" : "text-gray-300"
+                    activeStep >= idx + 1 ? "text-gray-700" : "text-gray-300"
                   }`}>
-                    {s.label.split(" ")[0]}
+                    {label}
                   </span>
                 </div>
               ))}
